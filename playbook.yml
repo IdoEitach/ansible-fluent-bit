@@ -1,0 +1,5 @@
+- hosts: fluentbit_servers
+  become: true
+
+  roles:
+    - fluentbit

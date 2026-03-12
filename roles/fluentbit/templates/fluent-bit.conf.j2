@@ -1,0 +1,18 @@
+[SERVICE]
+    Flush        1
+    Daemon       Off
+    Log_Level    info
+    Parsers_File /etc/fluent-bit/parsers.conf
+
+[INPUT]
+    Name              tail
+    Path              {{ fluentbit_log_path }}
+    Tag               app.logs
+    DB                /var/lib/fluent-bit/app.db
+    Mem_Buf_Limit     10MB
+    Skip_Long_Lines   On
+    Refresh_Interval  5
+
+[OUTPUT]
+    Name   stdout
+    Match  *

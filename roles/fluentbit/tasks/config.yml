@@ -1,0 +1,17 @@
+- name: Deploy fluent-bit.conf
+  template:
+    src: fluent-bit.conf.j2
+    dest: /etc/fluent-bit/fluent-bit.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart fluent-bit
+
+- name: Copy parsers.conf
+  copy:
+    src: parsers.conf
+    dest: /etc/fluent-bit/parsers.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart fluent-bit

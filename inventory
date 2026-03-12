@@ -1,0 +1,6 @@
+[fluentbit_servers]
+localhost ansible_connection=local  fluentbit_stage_dir=/home/daniel/Downloads/fluent-bit ansible_become_pass=secured_for_now:)
+
+10.100.102.20 ansible_user=daniel fluentbit_stage_dir=/home/daniel/Downloads/fluent-bit
+
+

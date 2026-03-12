@@ -1,0 +1,6 @@
+- hosts: fluentbit_servers
+  become: yes
+  roles:
+    - role: fluentbit
+      tags:
+        - config
